@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b1ngld7elkrny"]
+
+[ext_resource type="Script" uid="uid://b401bb46m104a" path="res://scenes/main/main_menu.gd" id="1"]
+
+[node name="MainMenu" type="Control" unique_id=1104559737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=295661713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=1003761946]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MarginContainer/VBox" unique_id=2000565912]
+layout_mode = 2
+text = "DECK CRAWLER"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBox" unique_id=847845499]
+layout_mode = 2
+text = "Nueva Partida"
+
+[node name="DeckBuilder" type="Button" parent="MarginContainer/VBox" unique_id=638345901]
+layout_mode = 2
+text = "Construir Mazo"
+
+[node name="Options" type="Button" parent="MarginContainer/VBox" unique_id=1340717711]
+layout_mode = 2
+text = "Opciones"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBox" unique_id=1369945398]
+layout_mode = 2
+text = "Salir"
+
+[connection signal="pressed" from="MarginContainer/VBox/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/DeckBuilder" to="." method="_on_deck_builder_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/ExitButton" to="." method="_on_exit_button_pressed"]

@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3 uid="uid://game_over"]
+
+[ext_resource type="Script" path="res://scenes/ui/screens/game_over.gd" id="1"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.3, 0.1, 0.1, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin = 60
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 1
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Has sido derrotado..."
+horizontal_alignment = 1
+
+[node name="GoldEarned" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Oro ganado: 0"
+horizontal_alignment = 1
+
+[node name="EnemiesDefeated" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Enemigos derrotados: 0"
+horizontal_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Menú Principal"
+
+[node name="RetryButton" type="Button" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Reintentar"
+
+[connection signal="pressed" from="MarginContainer/VBox/MainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/RetryButton" to="." method="_on_retry_pressed"]
